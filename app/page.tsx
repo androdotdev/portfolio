@@ -1,7 +1,8 @@
+import { LuArrowUpRight, LuFolderOpen, LuMail, LuUser } from "react-icons/lu";
+import { FaGithub } from "react-icons/fa6";
 import Boot from "@/components/Boot";
 import Dock from "@/components/Dock";
 import Hero from "@/components/Hero";
-import MenuBar from "@/components/MenuBar";
 import Moon from "@/components/Moon";
 import Motion from "@/components/Motion";
 import Notch from "@/components/Notch";
@@ -24,7 +25,6 @@ export default function Page() {
       <Moon />
       <Rain />
       <Motion />
-      <MenuBar />
       <Notch />
       <Dock />
       <div className="dots-nav">
@@ -37,13 +37,18 @@ export default function Page() {
       <main className="stage">
         <Hero />
 
-        <Win id="about" scene="w1" title="about.md">
+        <Win id="about" scene="w1" title="about.md" app="About" icon={<LuUser />}>
           <p className="about display">
             I am a BCA student at IMS Noida. I pick a hard problem, build the whole thing myself, and ship it. Lately that means <em>backend systems that scale</em>, <em>AI tools</em> and <em>developer tooling</em>.
           </p>
+          <dl className="about-facts">
+            <div><dt>Based in</dt><dd>Ghaziabad, India</dd></div>
+            <div><dt>Studying</dt><dd>BCA, IMS Noida</dd></div>
+            <div><dt>Focus</dt><dd>Backends · AI tooling · Dev tools</dd></div>
+          </dl>
         </Win>
 
-        <Win id="work" scene="w2" title="~/projects">
+        <Win id="work" scene="w2" title="~/projects" app="Work" icon={<LuFolderOpen />} meta="6 projects">
           <div className="grid">
             {projects.map((p) => (
               <a className="card" key={p.name} href={p.href} target="_blank" rel="noreferrer">
@@ -55,11 +60,22 @@ export default function Page() {
           </div>
         </Win>
 
-        <Win id="contact" scene="w3" title="mail">
+        <Win id="contact" scene="w3" title="mail" app="Contact" icon={<LuMail />}>
           <div className="contact">
             <h2 className="display">Got something to build?</h2>
-            <a className="mail" href="mailto:rishabhmadhwaldev@gmail.com">rishabhmadhwaldev@gmail.com</a>
-            <p className="foot"><a href="https://github.com/androdotdev">GitHub</a> / androdotdev</p>
+            <div className="contact-links">
+              <a className="contact-row" href="mailto:rishabhmadhwaldev@gmail.com">
+                <LuMail aria-hidden="true" />
+                <span>rishabhmadhwaldev@gmail.com</span>
+                <LuArrowUpRight className="row-go" aria-hidden="true" />
+              </a>
+              <a className="contact-row gh" href="https://github.com/androdotdev" target="_blank" rel="noreferrer">
+                <FaGithub aria-hidden="true" />
+                <span>github.com/androdotdev</span>
+                <LuArrowUpRight className="row-go" aria-hidden="true" />
+              </a>
+            </div>
+            <p className="foot">Ghaziabad, India</p>
           </div>
         </Win>
       </main>

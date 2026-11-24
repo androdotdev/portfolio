@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { animate, stagger } from "animejs";
+import { LuHouse } from "react-icons/lu";
 import { whenBooted } from "@/lib/boot";
 
 const NAME = ["Rishabh", "Madhwal"];
@@ -22,6 +23,10 @@ export default function Hero() {
 
   return (
     <section ref={root} className="hero" id="top">
+      <div className="home-bar">
+        <span className="app-ico" aria-hidden="true"><LuHouse /></span>
+        <span>Home</span>
+      </div>
       <div className="wrap hero-inner">
         <p className="eyebrow hero-fade">Solo developer</p>
         <h1 className="display" aria-label={NAME.join(" ")}>

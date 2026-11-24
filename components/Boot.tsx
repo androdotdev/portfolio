@@ -20,7 +20,7 @@ const DOWN = [
   "Powering off",
 ];
 
-const CHROME = ".menubar, .dock, .dots-nav, .notch";
+const CHROME = ".dock, .dots-nav, .notch";
 
 export default function Boot() {
   const root = useRef<HTMLDivElement>(null);
@@ -110,8 +110,8 @@ export default function Boot() {
     Promise.all([timeline, fonts, loaded]).then(() => {
       try { sessionStorage.setItem("booted", "1"); } catch {}
 
-      gsap.set(".menubar, .dock, .dots-nav, .notch", { opacity: 0 });
-      animate(".menubar", { translateY: [-32, 0], opacity: [0, 1], duration: 900, ease: "outExpo" });
+      gsap.set(".dock, .dots-nav, .notch", { opacity: 0 });
+      animate(".notch", { opacity: [0, 1], duration: 500, ease: "outQuad" });
       animate(".dock", { translateY: [90, 0], opacity: [0, 1], duration: 1000, delay: 250, ease: "outExpo" });
       animate(".dots-nav", { opacity: [0, 1], duration: 1000, delay: 700, ease: "outQuad" });
       animate(".notch", { opacity: [0, 1], duration: 500, ease: "outQuad" });

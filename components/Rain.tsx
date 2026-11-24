@@ -1,12 +1,20 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Drop = { x: number; y: number; len: number; speed: number; alpha: number };
 
 export default function Rain() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [on, setOn] = useState(true);
 
   useEffect(() => {
+    const flip = () => setOn((v) => !v);
+    window.addEventListener("toggle-rain", flip);
+    return () => window.removeEventListener("toggle-rain", flip);
+  }, []);
+
+  useEffect(() => {
+    if (!on) return;
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     let w = 0, h = 0, raf = 0;
@@ -23,10 +31,13 @@ export default function Rain() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth; h = window.innerHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drops = Array.from({ length: Math.floor(w / 7) }, make);
+      const density = w < 640 ? 12 : 7;
+      drops = Array.from({ length: Math.floor(w / density) }, make);
     };
 
     const tick = () => {
@@ -38,8 +49,12 @@ export default function Rain() {
         ctx.moveTo(d.x, d.y);
         ctx.lineTo(d.x + d.len * slant, d.y + d.len);
         ctx.stroke();
-        d.y += d.speed; d.x += d.speed * slant;
-        if (d.y > h) { d.y = -d.len; d.x = Math.random() * (w + 200) - 100; }
+        d.y += d.speed;
+        d.x += d.speed * slant;
+        if (d.y > h) {
+          d.y = -d.len;
+          d.x = Math.random() * (w + 200) - 100;
+        }
       }
       raf = requestAnimationFrame(tick);
     };
@@ -47,8 +62,11 @@ export default function Rain() {
     resize();
     tick();
     window.addEventListener("resize", resize);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
-  }, []);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, [on]);
 
-  return <canvas ref={ref} className="rain" aria-hidden />;
+  return <canvas ref={ref} className={`rain ${on ? "" : "is-off"}`} aria-hidden />;
 }

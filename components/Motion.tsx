@@ -5,13 +5,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 const LAST = 3; // scenes: 0 hero, 1 about, 2 work, 3 contact
+const APPS = ["#top", "#about", "#work", "#contact"];
 
 export default function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
     const dots = Array.from(document.querySelectorAll<HTMLElement>(".dots-nav button"));
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 641px)", () => {
       gsap.set([".w1", ".w2", ".w3"], { autoAlpha: 0 });
 
       const tl = gsap.timeline({
@@ -44,12 +46,25 @@ export default function Motion() {
       const el = (e.target as HTMLElement).closest<HTMLElement>("[data-go]");
       if (!el) return;
       e.preventDefault();
+      const n = Number(el.dataset.go);
+
+      if (window.matchMedia("(max-width: 640px)").matches) {
+        document.querySelector(APPS[n] ?? "#top")?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "start",
+        });
+        return;
+      }
+
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      gsap.to(window, { scrollTo: (Number(el.dataset.go) / LAST) * max, duration: 1.6, ease: "power3.inOut" });
+      gsap.to(window, { scrollTo: (n / LAST) * max, duration: 1.6, ease: "power3.inOut" });
     };
     document.addEventListener("click", onClick);
 
-    return () => { document.removeEventListener("click", onClick); ctx.revert(); };
+    return () => {
+      document.removeEventListener("click", onClick);
+      mm.revert();
+    };
   }, []);
 
   return null;

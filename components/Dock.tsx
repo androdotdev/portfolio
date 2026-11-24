@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { FaGithub } from "react-icons/fa6";
 import { LuFolderOpen, LuMail, LuMoon, LuMusic, LuUser } from "react-icons/lu";
 
@@ -14,6 +14,27 @@ const items = [
 
 export default function Dock() {
   const dock = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 640px)").matches) return;
+    const links = Array.from(dock.current!.querySelectorAll<HTMLElement>(".dock-item[data-go]"));
+    const secs = ["#top", "#about", "#work", "#contact"]
+      .map((s) => document.querySelector(s))
+      .filter((s): s is Element => !!s);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const i = secs.indexOf(e.target);
+          links.forEach((l, k) => l.classList.toggle("on", k === i));
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+    secs.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
 
   const onMove = (e: React.MouseEvent) => {
     dock.current!.querySelectorAll<HTMLElement>(".dock-item").forEach((el) => {
