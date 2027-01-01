@@ -1,23 +1,26 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const display = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-display",
+const sans = localFont({
+  src: "./fonts/Inter.woff2",
+  weight: "100 900",
+  variable: "--font-sans",
 });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Rishabh Madhwal",
-  description: "Solo developer building backend infrastructure, AI tooling and developer tools.",
+  title: "Rishabh Madhwal · Software engineer",
+  description: "Rishabh Madhwal, software engineer working on backend systems, AI agent tooling and developer tools.",
+  openGraph: {
+    title: "Rishabh Madhwal · Software engineer",
+    description: "Software engineer. Backend systems, AI agent tooling and developer tools.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>{children}</body>
     </html>
   );

@@ -1,0 +1,44 @@
+.heading {
+  margin-block: .18em .11em;
+  font-size: clamp(4.2rem, 8.35vw, 9.5rem);
+  font-weight: 600;
+  line-height: .89;
+  letter-spacing: -.071em;
+}
+.name {
+  display: flex;
+  justify-content: center;
+  gap: .12em;
+  opacity: 1;
+}
+.word {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow: clip;
+  padding: .08em .11em .12em .04em;
+  margin-inline: -.04em;
+}
+.word span { display: block; }
+.word:last-child { color: #d3d0c9; }
+.role {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0 .23em;
+  color: var(--paper);
+  font-size: .66em;
+  line-height: 1;
+  letter-spacing: -.065em;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .heading { font-size: clamp(4.1rem, 15vw, 6.5rem); }
+  .name { flex-direction: column; align-items: center; gap: 0; }
+  .role { padding-inline: .2em; }
+}

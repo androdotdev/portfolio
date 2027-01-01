@@ -1,0 +1,18 @@
+.matrix {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.matrix canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.matrix[data-ready] canvas { opacity: 1; }

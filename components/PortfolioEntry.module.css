@@ -1,0 +1,35 @@
+@media (scripting: enabled) {
+  :global(html):has(.entry:not([data-entry-stage="open"])) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .entry:not([data-entry-stage="open"]) :global(.hero)::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: var(--background);
+    content: "";
+    pointer-events: none;
+  }
+
+  .entry:not([data-entry-stage="open"]) :global(#hero-title) {
+    position: relative;
+    z-index: 3;
+  }
+
+  .entry[data-entry-stage="checking"] :global(#hero-title),
+  .entry[data-entry-stage="loading"] :global(#hero-title) {
+    transform: translateY(var(--entry-name-shift, 2.5rem));
+  }
+
+  .entry[data-entry-stage="revealing"] :global(#hero-title) {
+    transform: translateY(0);
+    transition: transform var(--entry-duration) cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .entry[data-entry-stage="revealing"] :global(.hero)::after {
+    opacity: 0;
+    transition: opacity var(--entry-duration) cubic-bezier(.45, .04, .26, 1);
+  }
+}

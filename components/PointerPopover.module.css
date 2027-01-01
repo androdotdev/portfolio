@@ -1,0 +1,68 @@
+.root { position: relative; container-type: inline-size; }
+.trigger { cursor: pointer; }
+
+.panel {
+  --panel-x: -50%;
+  --panel-y: -50%;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 1;
+  translate: var(--panel-x) var(--panel-y);
+  display: block;
+  padding: .27rem;
+  border: 1px solid #ffffff2b;
+  border-radius: .85rem;
+  background: linear-gradient(140deg, #2b2b2bf2, #101010fa 65%);
+  box-shadow: 0 .65rem 2.1rem #0009, inset 0 1px #ffffff16;
+  opacity: 0;
+  scale: .96;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity .18s cubic-bezier(.2,.75,.3,1),
+    scale .24s cubic-bezier(.2,.75,.3,1),
+    visibility 0s linear .24s;
+  will-change: translate, scale, opacity;
+}
+.panel[data-open] {
+  opacity: 1;
+  scale: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity .18s cubic-bezier(.2,.75,.3,1),
+    scale .24s cubic-bezier(.2,.75,.3,1),
+    visibility 0s;
+}
+.panel[data-anchored] {
+  inset: 0 auto auto 0;
+}
+.panel[data-anchored]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: .56rem;
+}
+.panel[data-anchored][data-side="below"]::after { inset: auto 0 100%; }
+.tip {
+  position: absolute;
+  left: clamp(.9rem, calc(var(--pointer-x) - var(--panel-x)), calc(100% - .9rem));
+  bottom: -.44rem;
+  width: .88rem;
+  height: .88rem;
+  border: solid #ffffff75;
+  border-width: 0 1.5px 1.5px 0;
+  border-radius: 0 0 .13rem 0;
+  background: #282828;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+.panel[data-side="below"] .tip {
+  top: -.44rem;
+  bottom: auto;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { scale: 1; transition: none; }
+}

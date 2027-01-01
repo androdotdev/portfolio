@@ -1,0 +1,34 @@
+.trigger {
+  position: relative;
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: .4rem; }
+.layers { position: relative; display: block; z-index: 1; pointer-events: none; }
+:where(.from, .to) { display: flex; justify-content: center; gap: .2em; }
+.to {
+  position: absolute;
+  inset: 0;
+  flex-wrap: wrap;
+  align-content: center;
+  opacity: 0;
+}
+.trigger[data-liquid-text="liquid"] .from,
+.trigger[data-liquid-text="role"] .from { opacity: 0; }
+.trigger[data-liquid-text="role"] .to { opacity: 1; }
+
+.trigger .surface {
+  inset: -1rem;
+  width: calc(100% + 2rem);
+  height: calc(100% + 2rem);
+}

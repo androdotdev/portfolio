@@ -1,0 +1,188 @@
+.artwork {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  position: relative;
+  height: 100%;
+  padding-top: 11%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.artwork::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #ffffff33;
+  pointer-events: none;
+}
+
+.relay {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 19px, #cce4ac1a 20px),
+    repeating-linear-gradient(0deg, transparent 0 19px, #cce4ac1a 20px),
+    radial-gradient(ellipse at 75% 5%, #96b67b, #416654 52%, #192d28);
+}
+.relayDiagram {
+  display: grid;
+  grid-template-columns: 29cqw 11cqw 37cqw;
+  align-items: center;
+  gap: 3cqw;
+  color: #f5f9e9;
+}
+.file {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 34cqw;
+  padding: 4cqw 1.25cqw;
+  overflow: hidden;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 2.5cqw;
+  background: #ddebc7;
+  color: #1c3322;
+  box-shadow: 0 3cqw 7cqw #17281e66;
+  font-size: 5.15cqw;
+  font-weight: 750;
+}
+.file::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 10cqw;
+  height: 10cqw;
+  background: linear-gradient(45deg, #afc795 49%, #59765a 50%);
+}
+.file::after {
+  content: "";
+  position: absolute;
+  top: 39%;
+  left: 21%;
+  width: 53%;
+  height: 36%;
+  background: repeating-linear-gradient(#759365 0 1px, transparent 1px 3px);
+  opacity: .65;
+}
+.arrow {
+  position: relative;
+  height: max(1px, .7cqw);
+  border-radius: 2px;
+  background: #e5f3cb;
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto auto;
+  width: 4.1cqw;
+  height: 4.1cqw;
+  border: solid #e5f3cb;
+  border-width: max(1px, .7cqw) max(1px, .7cqw) 0 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+.browser {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  position: relative;
+  min-height: 30cqw;
+  padding: 2.7cqw;
+  gap: 2cqw;
+  border-radius: 3cqw;
+  border: 1px solid #abc8969e;
+  background: #1d392c;
+  box-shadow: 0 3cqw 7cqw #17281e80;
+}
+.url {
+  display: block;
+  padding: 1.25cqw 2cqw;
+  border-radius: 2cqw;
+  background: #dbeac9;
+  color: #294633;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 4.4cqw;
+  font-weight: 700;
+}
+.browserPage {
+  display: grid;
+  align-content: center;
+  gap: 2.3cqw;
+  padding: 2.2cqw 3cqw;
+  border-radius: 1.7cqw;
+  background: linear-gradient(133deg, #5d8864, #315443);
+}
+.browserPage i {
+  display: block;
+  width: 70%;
+  height: 1cqw;
+  border-radius: 1px;
+  background: #d7e9b59e;
+}
+.browserPage i:first-child { width: 90%; height: 2.4cqw; background: #ecf3d7; }
+
+.lyceum { background: radial-gradient(ellipse at 22% 3%, #ce947c, #7a557d 54%, #2b2239 96%); }
+.lyceumDiagram {
+  position: relative;
+  width: 85cqw;
+  color: #f7e4df;
+}
+.codeCard {
+  display: grid;
+  gap: 2cqw;
+  width: 71cqw;
+  padding: 5.7cqw 4cqw;
+  border-radius: 3.5cqw;
+  border: 1px solid #ead0c699;
+  background: linear-gradient(140deg, #382940, #231d2e);
+  box-shadow: 0 4cqw 10cqw #24142d91;
+  font-size: 5.7cqw;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.highlighted {
+  display: block;
+  padding: 1.4cqw 1.3cqw;
+  border-left: max(1px, .75cqw) solid #ffc5a5;
+  border-radius: 1.2cqw;
+  background: #ef9b6e3e;
+  color: #ffdcc5;
+  font-weight: 700;
+}
+.question {
+  position: absolute;
+  top: 14cqw;
+  right: 0;
+  display: grid;
+  width: 15cqw;
+  height: 14cqw;
+  place-items: center;
+  border-radius: 4.2cqw;
+  background: #ffd1b4;
+  color: #4c2841;
+  box-shadow: 0 2cqw 5cqw #1f152660;
+  font-size: 10cqw;
+  font-weight: 800;
+  line-height: 1;
+}
+.question::before {
+  content: "";
+  position: absolute;
+  top: 6.3cqw;
+  left: -3cqw;
+  width: 4cqw;
+  height: 4cqw;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.git-archaeology { background: #2b1a35; }
+.archaeologyImage {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
